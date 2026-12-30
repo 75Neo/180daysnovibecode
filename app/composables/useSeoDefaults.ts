@@ -20,9 +20,11 @@ export function useSeoDefaults(page: {
     ogUrl: url,
     ogType: page.type ?? "website",
     ogLocale: "vi_VN",
-    twitterCard: "summary",
+    ogSiteName: "180 Days Challenge",
+    twitterCard: "summary_large_image",
     twitterTitle: page.title,
     twitterDescription: page.description ?? undefined,
+    robots: "index, follow",
     articlePublishedTime: page.publishedTime ?? undefined,
   });
   useHead({ link: [{ rel: "canonical", href: url }] });

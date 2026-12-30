@@ -21,12 +21,26 @@ useSeoDefaults({
       </UPageHeader>
 
       <UPageBody>
-        <ContentRenderer :value="page" />
+        <article>
+          <ContentRenderer :value="page" />
+        </article>
       </UPageBody>
 
       <template v-if="page.body?.toc?.links?.length" #right>
         <UContentToc :links="page.body.toc.links" title="Trong bài này" highlight />
       </template>
     </UPage>
+
+    <UEmpty
+      v-else
+      icon="i-lucide-book-x"
+      title="Không tải được trang hướng dẫn"
+      description="Quay lại trang chủ hoặc mở trực tiếp ngày 1 để bắt đầu."
+      class="py-24"
+    >
+      <template #actions>
+        <UButton to="/" label="Về trang chủ" />
+      </template>
+    </UEmpty>
   </UContainer>
 </template>

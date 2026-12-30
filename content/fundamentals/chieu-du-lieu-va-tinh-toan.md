@@ -2,6 +2,7 @@
 title: "Chiều dữ liệu và chiều tính toán"
 description: "Ba họ thuật toán theo đặc trưng bài toán, mô hình 3V của dữ liệu, chiều tính toán và logic chọn thuật toán phù hợp."
 lastUpdate: 2026-09-19
+order: 5
 difficulty: de
 category: fundamentals
 estimatedMinutes: 40
@@ -108,7 +109,7 @@ Rồi hỏi phép tính nặng cỡ nào, phần nào song song được. Câu t
 
 Về lâu dài, đây là ngôn ngữ đọc tài liệu quy mô lớn. Mỗi chương thực chất là lời giải cho một góc của ma trận.
 
-## ✍️ Tự kiểm tra
+## Tự kiểm tra
 
 Tự trả lời trước, rồi mở đáp án để đối chiếu.
 

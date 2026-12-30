@@ -2,6 +2,7 @@
 title: "Thiết kế và kiểm chứng thuật toán"
 description: "Ba mối quan tâm thiết kế, phân biệt exact-approximate-randomized, kiểm chứng bằng độ đo và tính giải thích được của thuật toán."
 lastUpdate: 2026-09-19
+order: 6
 difficulty: de
 category: fundamentals
 estimatedMinutes: 45
@@ -110,7 +111,7 @@ Yêu cầu giải thích được ngày càng vào đặc tả hệ trọng yế
 
 Hỏi ba câu này sớm giúp tránh sửa lớn về sau. Rẻ hơn nhiều so với vá khi đã triển khai.
 
-## ✍️ Tự kiểm tra
+## Tự kiểm tra
 
 Tự trả lời trước, rồi mở đáp án để đối chiếu.
 

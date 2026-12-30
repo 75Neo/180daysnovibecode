@@ -2,6 +2,7 @@
 title: "Giải thuật ngẫu nhiên và độ chính xác"
 description: "Bài toán quyết định, Las Vegas và Monte Carlo, ba độ đo accuracy-precision-recall và quan hệ đánh đổi giữa chúng."
 lastUpdate: 2026-09-19
+order: 9
 difficulty: de
 category: fundamentals
 estimatedMinutes: 40
@@ -128,7 +129,7 @@ Khung hai họ giúp đọc hiểu cấu trúc ngẫu nhiên trong khóa học. 
 
 Khi nhận mô hình mới, hãy hỏi accuracy, precision, recall ngay. Rồi mới quyết định có dùng được không.
 
-## ✍️ Tự kiểm tra
+## Tự kiểm tra
 
 Tự trả lời trước, rồi mở đáp án để đối chiếu.
 

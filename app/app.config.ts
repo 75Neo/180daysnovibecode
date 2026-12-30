@@ -1,17 +1,33 @@
 export default defineAppConfig({
   ui: {
     colors: {
-      primary: "pink",
-      secondary: "sky",
-      neutral: "stone",
+      primary: "sky",
+      secondary: "rose",
+      neutral: "zinc",
+    },
+    pageCard: {
+      slots: {
+        title: "text-base text-pretty font-semibold text-highlighted font-editorial",
+      },
+    },
+    pageSection: {
+      slots: {
+        title: "text-3xl sm:text-4xl lg:text-5xl text-pretty tracking-tight font-bold text-highlighted font-editorial",
+      },
+    },
+    pageCta: {
+      slots: {
+        title: "text-3xl sm:text-4xl text-pretty tracking-tight font-bold text-highlighted font-editorial",
+      },
+    },
+    pageHeader: {
+      slots: {
+        title: "text-3xl sm:text-4xl text-pretty font-bold text-highlighted font-editorial",
+      },
     },
     prose: {
-      h2: { slots: { base: "font-extrabold tracking-tight first:mt-0" } },
-      h3: {
-        slots: {
-          base: "tracking-tight exercise:mt-10 exercise:border-s-3 exercise:border-primary exercise:bg-primary/5 exercise:py-2.5 exercise:ps-4",
-        },
-      },
+      h2: { slots: { base: "font-display font-semibold tracking-tight first:mt-0 mt-10" } },
+      h3: { slots: { base: "font-display tracking-tight" } },
       strong: { base: "text-highlighted" },
     },
   },

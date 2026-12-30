@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- 4 ô màu với gap nhỏ ở giữa, bo tròn nhẹ từng ô -->
+  <rect x="1"  y="1"  width="13" height="13" rx="2" fill="#d95d57" />
+  <rect x="18" y="1"  width="13" height="13" rx="2" fill="#2f80b8" />
+  <rect x="1"  y="18" width="13" height="13" rx="2" fill="#e7c95e" />
+  <rect x="18" y="18" width="13" height="13" rx="2" fill="#3aa181" />
+</svg>

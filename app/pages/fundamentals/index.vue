@@ -1,75 +1,70 @@
 <script setup lang="ts">
+type FundamentalItem = {
+  path: string;
+  order: number;
+  title: string;
+  description?: string;
+  estimatedMinutes?: number;
+};
+
 useSeoDefaults({
   title: "Nền tảng lý thuyết",
   description:
-    "11 bài lý thuyết thuần túy phải đọc trước khi làm thử thách: Big-O, đệ quy, P/NP, nguyên lý thiết kế.",
+    "11 bài lý thuyết đọc trước khi chiến thử thách: Big-O, đệ quy, P/NP và nguyên lý thiết kế.",
   path: "/fundamentals",
 });
 
-const search = ref("");
-const order = computed(() => sortFundamentals((fundamentals.value ?? []) as Record<string, any>[]).map(stemOf));
-
-const { data: fundamentals } = await useAsyncData("fundamentals-index", () =>
-  queryCollection("fundamentals").all(),
+const { data: fundamentals } = await useAsyncData(
+  "fundamentals-index",
+  () => queryCollection("fundamentals").order("order", "ASC").all(),
+  {
+    transform: (data) =>
+      data.map(
+        (f): FundamentalItem => ({
+          path: String(f.path ?? ""),
+          order: Number(f.order ?? 0),
+          title: String(f.title ?? ""),
+          description: f.description ? String(f.description) : undefined,
+          estimatedMinutes: f.estimatedMinutes ? Number(f.estimatedMinutes) : undefined,
+        }),
+      ),
+  },
 );
 
-const filtered = computed(() => {
-  const q = search.value.trim().toLowerCase();
-  const list = sortFundamentals((fundamentals.value ?? []) as Record<string, any>[]);
-  if (!q) return list;
-  return list.filter((f) => `${f.title} ${f.description}`.toLowerCase().includes(q));
-});
+const items = computed(() => fundamentals.value ?? []);
 </script>
 
 <template>
-  <UContainer class="py-12 md:py-16">
-    <div class="max-w-3xl">
-      <h1 class="text-highlighted text-4xl font-bold tracking-tight md:text-5xl">Nền tảng</h1>
-      <p class="text-muted mt-4 text-lg leading-relaxed">
-        {{ fundamentals?.length ?? 11 }} bài lý thuyết, không code. Đọc theo thứ tự dưới đây. Mỗi
-        thử thách đều ghi rõ cần ôn bài nào.
-      </p>
-      <UInput
-        v-model="search"
-        icon="i-lucide-search"
-        placeholder="Tìm bài nền tảng..."
-        aria-label="Tìm bài nền tảng"
-        class="mt-8 w-full md:max-w-sm"
-      />
-    </div>
+  <UContainer class="py-10 md:py-14">
+    <UPageHeader
+      title="Nền tảng"
+      :description="`${items.length} bài lý thuyết ngắn, đọc theo thứ tự trước khi làm bài tập.`"
+    >
+      <template #headline>
+        <PixelStars />
+      </template>
+    </UPageHeader>
 
-    <ol class="mt-10 grid gap-px border border-muted bg-(--ui-border-muted) md:grid-cols-2">
-      <li v-for="f in filtered" :key="f.path" class="bg-default">
-        <NuxtLink
-          :to="`/fundamentals/${stemOf(f)}`"
-          class="group hover:bg-elevated/60 flex h-full gap-5 p-6 transition-colors"
-        >
-          <span
-            class="text-primary/70 group-hover:text-primary font-mono text-3xl leading-none font-bold tabular-nums"
-          >
-            {{ String(order.indexOf(stemOf(f)) + 1).padStart(2, "0") }}
+    <UPageGrid v-if="items.length" class="mt-8 md:grid-cols-2 lg:grid-cols-2">
+      <UPageCard
+        v-for="f in items"
+        :key="f.path"
+        :to="`/fundamentals/${stemOf(f)}`"
+        :title="f.title"
+        :description="f.description"
+        variant="outline"
+      >
+        <template #leading>
+          <span class="text-primary font-mono text-lg font-bold tabular-nums">
+            {{ String(f.order).padStart(2, "0") }}
           </span>
-          <div class="min-w-0">
-            <p class="font-display text-highlighted group-hover:text-primary font-semibold text-pretty">
-              {{ f.title }}
-            </p>
-            <p class="text-muted mt-1.5 line-clamp-2 text-sm leading-relaxed">
-              {{ f.description }}
-            </p>
-            <p v-if="f.estimatedMinutes" class="text-dimmed mt-3 text-xs">
-              ~{{ f.estimatedMinutes }} phút đọc
-            </p>
-          </div>
-        </NuxtLink>
-      </li>
-    </ol>
-
-    <UEmpty
-      v-if="!filtered.length"
-      icon="i-lucide-search-x"
-      title="Không có bài nào khớp"
-      description="Thử từ khóa khác, ví dụ: đệ quy, Big-O."
-      class="py-16"
-    />
+        </template>
+        <template #footer>
+          <span v-if="f.estimatedMinutes" class="text-muted text-xs tabular-nums">
+            ~{{ f.estimatedMinutes }} phút đọc
+          </span>
+        </template>
+      </UPageCard>
+    </UPageGrid>
   </UContainer>
 </template>

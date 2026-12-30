@@ -2,6 +2,7 @@
 title: "Độ phức tạp thời gian và không gian"
 description: "Hai trục phân tích độ phức tạp, ba kịch bản best-worst-average, ba kiểu vòng lặp hội tụ-phân kỳ-phẳng và nguyên tắc ước lượng chi phí."
 lastUpdate: 2026-09-19
+order: 2
 difficulty: de
 category: fundamentals
 estimatedMinutes: 45
@@ -132,7 +133,7 @@ Trước khi tốn công cài đặt. Nó cũng định hướng chọn hạ t�
 
 Hội tụ thì thuê co giãn, phẳng thì thuê cố định. Phân kỳ thì đặt giới hạn ngay từ đầu.
 
-## ✍️ Tự kiểm tra
+## Tự kiểm tra
 
 Tự trả lời trước, rồi mở đáp án để đối chiếu.
 

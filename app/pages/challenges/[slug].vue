@@ -1,71 +1,96 @@
 <script setup lang="ts">
+type ChallengeEntry = {
+  path: string;
+  stem?: string;
+  day: number;
+  title: string;
+  description?: string;
+  difficulty: string;
+  category: string;
+  estimatedMinutes?: number;
+  prerequisites?: string[];
+  body?: { toc?: { links?: unknown[] } };
+};
+
+type FundamentalEntry = {
+  path: string;
+  stem?: string;
+  order: number;
+  title: string;
+};
+
 const route = useRoute();
 const slug = computed(() => String(route.params.slug ?? ""));
 
 const { data: all } = await useAsyncData("challenges-all", () =>
   queryCollection("challenges").order("day", "ASC").all(),
 );
-
-const list = computed(() => (all.value ?? []) as Record<string, any>[]);
-// Link từ UContentSearch dùng path của Nuxt Content (bỏ tiền tố số), nên khớp cả hai.
-const matches = (p: Record<string, any>) =>
+const list = computed(() => (all.value ?? []) as ChallengeEntry[]);
+const matches = (p: ChallengeEntry) =>
   stemOf(p) === slug.value || p.path === `/challenges/${slug.value}`;
 const idx = computed(() => list.value.findIndex(matches));
-const page = computed(() => list.value[idx.value]);
+const page = computed(() => list.value[idx.value] ?? null);
 const prev = computed(() => (idx.value > 0 ? list.value[idx.value - 1] : null));
 const next = computed(() =>
   idx.value >= 0 && idx.value < list.value.length - 1 ? list.value[idx.value + 1] : null,
 );
 
 const { data: fundamentals } = await useAsyncData("challenges-fundamentals", () =>
-  queryCollection("fundamentals").all(),
+  queryCollection("fundamentals").order("order", "ASC").all(),
 );
+
 const fundMap = computed(() => {
-  const map: Record<string, Record<string, any>> = {};
-  for (const f of (fundamentals.value ?? []) as Record<string, any>[]) map[stemOf(f)] = f;
+  const map: Record<string, FundamentalEntry> = {};
+  for (const f of (fundamentals.value ?? []) as FundamentalEntry[]) map[stemOf(f)] = f;
   return map;
 });
 
-const seoTitle = computed(() =>
-  page.value ? `Ngày ${page.value.day}: ${page.value.title}` : "Không tìm thấy thử thách",
+const challengeSlugMap = computed(() => {
+  const map: Record<string, ChallengeEntry> = {};
+  for (const c of list.value) {
+    const stem = stemOf(c);
+    map[stem] = c;
+    map[stem.replace(/^\d+\./, "")] = c;
+  }
+  return map;
+});
+
+function resolvePrerequisite(p: string) {
+  if (fundMap.value[p]) {
+    return { to: `/fundamentals/${p}`, label: String(fundMap.value[p].title ?? p) };
+  }
+  const ch = challengeSlugMap.value[p];
+  if (ch) {
+    return { to: `/challenges/${stemOf(ch)}`, label: `Ngày ${ch.day}: ${String(ch.title ?? p)}` };
+  }
+  return null;
+}
+
+const resolvedPrerequisites = computed(() =>
+  (page.value?.prerequisites ?? [])
+    .map(resolvePrerequisite)
+    .filter((item): item is { to: string; label: string } => item !== null),
 );
-const seoPath = computed(() => `/challenges/${slug.value}`);
-const siteUrl = useSiteUrl();
+
 useSeoDefaults({
-  title: seoTitle,
-  description: computed(() => (page.value?.description as string | undefined) ?? null),
-  path: seoPath,
+  title: computed(() =>
+    page.value ? `Ngày ${page.value.day}: ${page.value.title}` : "Không tìm thấy thử thách",
+  ),
+  description: computed(() => page.value?.description ?? null),
+  path: computed(() => `/challenges/${slug.value}`),
   type: "article",
 });
 
-useHead({
-  script: [
-    {
-      type: "application/ld+json",
-      innerHTML: computed(() =>
-        JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "TechArticle",
-          headline: seoTitle.value,
-          description: page.value?.description ?? "",
-          inLanguage: "vi",
-          breadcrumb: {
-            "@type": "BreadcrumbList",
-            itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Trang chủ", item: `${siteUrl}/` },
-              {
-                "@type": "ListItem",
-                position: 2,
-                name: "Thử thách",
-                item: `${siteUrl}/challenges`,
-              },
-              { "@type": "ListItem", position: 3, name: seoTitle.value },
-            ],
-          },
-        }),
-      ),
-    },
-  ],
+// Progress bar: dùng CSS transition, animate value từ 0 → thực
+const progressValue = ref(0);
+onMounted(() => {
+  if (!page.value) return;
+  // Delay nhỏ để transition CSS chạy sau khi render xong
+  requestAnimationFrame(() => {
+    setTimeout(() => {
+      progressValue.value = page.value?.day ?? 0;
+    }, 80);
+  });
 });
 </script>
 
@@ -81,82 +106,69 @@ useHead({
             ]"
           />
         </template>
-        <div class="mt-5 flex flex-wrap items-center gap-2">
+        <div class="mt-4 flex flex-wrap items-center gap-2">
           <UBadge :color="difficultyColor[page.difficulty] ?? 'neutral'" variant="subtle">
             {{ difficultyLabel[page.difficulty] ?? page.difficulty }}
           </UBadge>
           <UBadge color="neutral" variant="subtle">
             {{ categoryLabel[page.category] ?? page.category }}
           </UBadge>
-          <UBadge
-            v-if="page.estimatedMinutes"
-            color="neutral"
-            variant="outline"
-            icon="i-lucide-timer"
-          >
+          <UBadge v-if="page.estimatedMinutes" color="neutral" variant="outline">
             ~{{ page.estimatedMinutes }} phút
           </UBadge>
         </div>
         <UProgress
-          :model-value="page.day"
+          :model-value="progressValue"
           :max="180"
           size="xs"
-          class="mt-6"
+          class="progress-animated mt-5"
           :aria-label="`Tiến độ: ngày ${page.day} trên 180`"
         />
       </UPageHeader>
 
       <UPageBody>
-        <div v-if="page.prerequisites?.length" class="border-muted bg-elevated/50 border p-4">
-          <p class="text-highlighted mb-3 flex items-center gap-2 text-sm font-semibold">
-            <UIcon name="i-lucide-book-open" class="text-primary size-4" />
-            Ôn lại trước khi học
-          </p>
+        <UCard v-if="resolvedPrerequisites.length" variant="subtle">
+          <p class="text-highlighted mb-3 text-sm font-semibold">Ôn trước khi làm</p>
           <div class="flex flex-wrap gap-2">
             <UButton
-              v-for="p in page.prerequisites"
-              :key="p"
-              :to="`/fundamentals/${p}`"
-              :label="fundMap[p]?.title ?? p"
+              v-for="item in resolvedPrerequisites"
+              :key="item.to"
+              :to="item.to"
+              :label="item.label"
               color="neutral"
               variant="outline"
               size="sm"
-              trailing-icon="i-lucide-arrow-up-right"
             />
           </div>
-        </div>
+        </UCard>
 
-        <ContentRenderer :value="page" />
+        <article>
+          <ContentRenderer :value="page" />
+        </article>
 
         <USeparator />
 
-        <div class="grid gap-3 sm:grid-cols-2">
-          <NuxtLink
+        <nav aria-label="Điều hướng ngày học" class="grid gap-3 sm:grid-cols-2">
+          <UPageCard
             v-if="prev"
             :to="`/challenges/${stemOf(prev)}`"
-            class="group border-muted hover:border-primary/50 border p-4 transition-colors"
-          >
-            <p class="text-muted flex items-center gap-1 text-xs">
-              <UIcon name="i-lucide-arrow-left" class="size-3" /> Ngày {{ prev.day }}
-            </p>
-            <p class="font-display group-hover:text-primary mt-1 text-sm font-semibold">{{ prev.title }}</p>
-          </NuxtLink>
-          <span v-else />
-          <NuxtLink
+            :title="prev.title"
+            :description="`Ngày ${prev.day}`"
+            variant="outline"
+          />
+          <div v-else />
+          <UPageCard
             v-if="next"
             :to="`/challenges/${stemOf(next)}`"
-            class="group border-muted hover:border-primary/50 border p-4 text-right transition-colors"
-          >
-            <p class="text-muted flex items-center justify-end gap-1 text-xs">
-              Ngày {{ next.day }} <UIcon name="i-lucide-arrow-right" class="size-3" />
-            </p>
-            <p class="font-display group-hover:text-primary mt-1 text-sm font-semibold">{{ next.title }}</p>
-          </NuxtLink>
-        </div>
+            :title="next.title"
+            :description="`Ngày ${next.day}`"
+            variant="outline"
+          />
+        </nav>
       </UPageBody>
 
       <template v-if="page.body?.toc?.links?.length" #right>
-        <UContentToc :links="page.body.toc.links" title="Trong bài này" highlight />
+        <UContentToc :links="(page.body.toc.links as never[])" title="Trong bài này" highlight />
       </template>
     </UPage>
 
@@ -164,7 +176,7 @@ useHead({
       v-else
       icon="i-lucide-calendar-x"
       title="Không tìm thấy thử thách"
-      description="Ngày học này không tồn tại."
+      description="Ngày học này không có trong danh sách 180 ngày."
       class="py-24"
     >
       <template #actions>
@@ -173,3 +185,10 @@ useHead({
     </UEmpty>
   </UContainer>
 </template>
+
+<style scoped>
+/* CSS transition cho progress bar fill */
+:deep(.progress-animated [role="progressbar"] > *) {
+  transition: width 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+</style>

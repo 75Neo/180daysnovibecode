@@ -46,7 +46,7 @@ Một repo tốt trả lời được ba câu hỏi chỉ trong 30 giây:
 
 Mấy quy ước nhỏ nhưng quan trọng:
 
-- **Tên thư mục = số ngày 3 chữ số + slug trên web.** Ngày 1 là `001-mang-va-danh-sach`. Đánh 3 chữ số thì `ls` và GitHub tự sắp đúng thứ tự, ngày 10 không bị xếp trước ngày 2.
+- **Tên thư mục gồm số ngày 3 chữ số.** Có thể đặt `001-mang-va-danh-sach` hoặc `day-001` miễn nhất quán trong cả repo. Đánh 3 chữ số giúp `ls` và GitHub sắp đúng thứ tự, ngày 10 không xếp trước ngày 2.
 - **Mỗi ngày một thư mục độc lập.** Có file build riêng (Makefile, `package.json`, ...) nếu cần. Ngày 50 không được làm hỏng code ngày 5.
 - **Note nằm cạnh code.** `README.md` trong thư mục ngày sẽ hiện luôn khi mở thư mục đó trên GitHub.
 
@@ -83,12 +83,12 @@ Mục "Chỗ mình sai" có giá trị nhất. Ba tháng sau đọc lại, bạn
 ```md
 | Ngày | Chủ đề                    | Trạng thái | Note                               | Video     |
 | ---- | ------------------------- | ---------- | ---------------------------------- | --------- |
-| 001  | Dynamic Array             | ✅         | [note](days/001-mang-va-danh-sach) | [▶️](link) |
-| 002  | Linked List               | 🚧         | [note](days/002-...)               |           |
-| 003  | Stack                     | ⬜         |                                    |           |
+| 001  | Dynamic Array             | Xong       | [note](days/001-mang-va-danh-sach) | [Xem](link) |
+| 002  | Linked List               | Đang làm   | [note](days/002-...)               |           |
+| 003  | Stack                     | Chưa làm   |                                    |           |
 ```
 
-✅ xong, 🚧 đang làm, ⬜ chưa làm. Nhìn cột trạng thái là biết ngay mình đang ở đâu.
+Dùng ba nhãn ngắn `Xong`, `Đang làm`, `Chưa làm` là nhìn vào biết ngay mình đang ở đâu.
 
 ### Commit mỗi ngày
 
@@ -96,7 +96,7 @@ Mục "Chỗ mình sai" có giá trị nhất. Ba tháng sau đọc lại, bạn
 - Message ghi rõ ngày: `day 001: dynamic array push/insert/erase`, `day 001: note + diagram resize`.
 - Muốn xem lại cả ngày: `git log --oneline --grep "day 001"`.
 
-Commit nhỏ, commit nhiều. Lịch sử commit cho thấy bạn đã đi từ code sai tới code đúng thế nào. AI không làm giả được thứ đó.
+Commit nhỏ, commit đều. Lịch sử commit cho thấy bạn đã đi từ code sai tới code đúng thế nào.
 
 ## Vẽ diagram trong repo
 
@@ -125,7 +125,7 @@ Nếu được, hãy để repo **public**. Lợi ích:
 
 - **Có người nhìn thì khó bỏ cuộc.** Repo public là một lời cam kết.
 - **Người đi sau học được từ note và cả chỗ sai của bạn.** Họ thấy rõ con đường, không chỉ thấy đáp án.
-- **Thành portfolio thật.** 180 ngày commit đều đặn thuyết phục nhà tuyển dụng hơn mọi dòng tự giới thiệu trong CV.
+- **Tạo thành portfolio thật.** 180 ngày commit đều đặn thuyết phục người đọc hơn một dòng tự giới thiệu trong CV.
 
 Vài lưu ý khi public:
 

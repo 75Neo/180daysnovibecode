@@ -1,5 +1,3 @@
-import curriculum from "~~/curriculum.json";
-
 export const difficultyLabel: Record<string, string> = {
   de: "Dễ",
   "trung-binh": "Trung bình",
@@ -18,16 +16,9 @@ export const categoryLabel: Record<string, string> = {
   algorithm: "Thuật toán",
   "data-structure": "Cấu trúc dữ liệu",
   "design-pattern": "Design pattern",
+  "canvas-game": "Canvas 2D & thuật toán",
   fundamentals: "Nền tảng",
 };
-
-export function stemOf(entry: Record<string, unknown>): string {
-  return (
-    String(entry.stem ?? entry.path ?? "")
-      .split("/")
-      .pop() ?? ""
-  );
-}
 
 export const phases = [
   {
@@ -35,44 +26,47 @@ export const phases = [
     to: 21,
     title: "Khởi động",
     icon: "i-lucide-sprout",
-    desc: "Mảng, linked list, stack, queue, cây, đệ quy, sắp xếp, tìm kiếm. Pattern SOLID, Strategy, Observer. Chốt bằng mini project benchmark sắp xếp.",
+    accent: "var(--pi-mint)",
+    desc: "Mảng động, linked list, stack, queue, BST, sắp xếp, tìm kiếm bằng C/C++, kèm SOLID, Strategy, Observer. Chốt bằng benchmark sắp xếp.",
   },
   {
     from: 22,
     to: 64,
-    title: "Nền tảng mở rộng",
+    title: "Mở rộng nền tảng",
     icon: "i-lucide-boxes",
-    desc: "Heap, bảng băm, trie, Bloom filter, Union-Find, LRU cache, đồ thị BFS/DFS/Dijkstra, clustering, học máy nhập môn. Pattern Factory, Command, Template.",
+    accent: "var(--pi-blue)",
+    desc: "Heap, hash table, trie, Bloom filter, Union-Find, LRU cache, đồ thị BFS/DFS/Dijkstra, nhập môn ML/crypto và loạt pattern Factory, Command, Template.",
   },
   {
     from: 65,
-    to: 118,
-    title: "Nâng cao",
-    icon: "i-lucide-brain",
-    desc: "Quy hoạch động, tối ưu SA/GA, đồ thị khó, mạng nơ-ron, Transformer. Pattern State, Proxy, MVC và 3 project vận dụng.",
-  },
-  {
-    from: 119,
     to: 125,
-    title: "Chuyên gia",
-    icon: "i-lucide-share-2",
-    desc: "Similarity search, đồ thị phẳng, vẽ đồ thị, giải thuật di truyền nâng cao, Interpreter, Visitor.",
+    title: "Nâng cao & Patterns",
+    icon: "i-lucide-brain",
+    accent: "var(--pi-coral)",
+    desc: "Quy hoạch động, tối ưu SA/GA, mạng nơ-ron, Transformer, cùng các pattern C++/Java như State, Proxy, MVC, SimUDuck, Pizza Store, Interpreter và Visitor.",
   },
   {
     from: 126,
+    to: 150,
+    title: "App thực tế",
+    icon: "i-lucide-terminal",
+    accent: "var(--pi-butter)",
+    desc: "Tự dựng autocomplete, search engine, rate limiter, top-k stream, cache, DB index, chat bảo mật và trình soạn thảo có undo bằng C++/Java.",
+  },
+  {
+    from: 151,
     to: 180,
-    title: "Dự án thực tế",
-    icon: "i-lucide-rocket",
-    desc: "App hoàn chỉnh: autocomplete, search engine, rate limiter, fraud pipeline. Sau đó capstone, phỏng vấn, system design và demo day.",
+    title: "Canvas, Flappy Bird & về đích",
+    icon: "i-lucide-sparkles",
+    accent: "var(--pi-blue)",
+    desc: "Áp dụng thuật toán & design pattern lên Canvas 2D (BFS/A*, Spatial Grid, Command Undo, Object Pool, Double Buffer) và một game Flappy Bird gọn nhẹ, rồi ôn phỏng vấn và demo day.",
   },
 ];
 
-export function phaseOf(day: number) {
-  return phases.find((p) => day >= p.from && day <= p.to) ?? phases[0]!;
-}
-
-// Thứ tự đọc bài nền tảng theo curriculum.json, không theo alphabet.
-export function sortFundamentals<T extends Record<string, unknown>>(list: T[]): T[] {
-  const order = curriculum.fundamentals as string[];
-  return list.slice().sort((a, b) => order.indexOf(stemOf(a)) - order.indexOf(stemOf(b)));
+export function stemOf(entry: Record<string, unknown>): string {
+  return (
+    String(entry.stem ?? entry.path ?? "")
+      .split("/")
+      .pop() ?? ""
+  );
 }

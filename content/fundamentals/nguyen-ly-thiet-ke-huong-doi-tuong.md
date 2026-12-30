@@ -2,6 +2,7 @@
 title: "Nguyên lý thiết kế hướng đối tượng"
 description: "Chín nguyên lý thiết kế phần mềm, SOLID, quan hệ HAS-A và IS-A cùng tư duy ghép lỏng."
 lastUpdate: 2026-09-19
+order: 10
 difficulty: de
 category: fundamentals
 estimatedMinutes: 45
@@ -136,7 +137,7 @@ Về lâu dài, nguyên lý bền hơn mẫu. Mẫu cụ thể có thể lỗi t
 
 Nhưng tư duy đóng gói biến thiên và ghép lỏng áp dụng cho mọi hệ thống. Từ ứng dụng nhỏ tới nền tảng lớn.
 
-## ✍️ Tự kiểm tra
+## Tự kiểm tra
 
 Tự trả lời trước, rồi mở đáp án để đối chiếu.
 

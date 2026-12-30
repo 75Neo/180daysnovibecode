@@ -2,6 +2,7 @@
 title: "Mô hình RAM và chi phí tính toán"
 description: "Các giả định của mô hình RAM, cách đếm bước trừu tượng, bậc tăng trưởng và ý nghĩa của việc bỏ qua hằng số."
 lastUpdate: 2026-09-19
+order: 3
 difficulty: de
 category: fundamentals
 estimatedMinutes: 40
@@ -107,7 +108,7 @@ Nó cũng là điểm tựa thảo luận công bằng trong nhóm. Thay vì cã
 
 Về lâu dài, hiểu rõ giả định giúp biết khi nào cần mô hình tinh chỉnh hơn. Ví dụ khi dữ liệu không vừa bộ nhớ hay hệ phân tán.
 
-## ✍️ Tự kiểm tra
+## Tự kiểm tra
 
 Tự trả lời trước, rồi mở đáp án để đối chiếu.
 

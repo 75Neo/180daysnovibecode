@@ -2,6 +2,7 @@
 title: "Nhập môn design patterns"
 description: "Mẫu thiết kế là gì, từ vựng chung, cấu trúc của một mẫu, cách học và dùng mẫu đúng, cùng siêu nhận thức về học tập."
 lastUpdate: 2026-09-19
+order: 11
 difficulty: de
 category: fundamentals
 estimatedMinutes: 40
@@ -136,7 +137,7 @@ Từ vựng chung dùng ngay trong thảo luận nhóm và phỏng vấn. Gọi 
 
 Phương pháp học chủ động và siêu nhận thức áp dụng cho mọi chủ đề khó. Không riêng gì mẫu thiết kế.
 
-## ✍️ Tự kiểm tra
+## Tự kiểm tra
 
 Tự trả lời trước, rồi mở đáp án để đối chiếu.
 

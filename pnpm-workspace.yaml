@@ -1,3 +1,13 @@
 allowBuilds:
-  esbuild: true
+  esbuild: false
   vue-demi: false
+
+permissions:
+  "@nuxtjs/robots":
+    skills: false
+  "@nuxtjs/sitemap":
+    skills: false
+  vue-router:
+    skills: false
+
+shamefullyHoist: true

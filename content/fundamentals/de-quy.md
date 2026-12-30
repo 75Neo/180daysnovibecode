@@ -2,6 +2,7 @@
 title: "Đệ quy: tư duy và cái giá"
 description: "Đệ quy đơn giản, điều kiện dừng, cạm bẫy tính lại, ghi nhớ kết quả, đệ quy đuôi và đệ quy tương hỗ ở mức lý thuyết và trace bằng lời."
 lastUpdate: 2026-09-19
+order: 8
 difficulty: de
 category: fundamentals
 estimatedMinutes: 40
@@ -156,7 +157,7 @@ Tư duy đệ quy là chìa khóa đọc thuật toán chia để trị. Nó cũ
 
 Thói quen lần vết bằng lời trước khi cài đặt rất đáng giá. Nó phát hiện sớm điều kiện dừng thiếu và nguy cơ tính lại.
 
-## ✍️ Tự kiểm tra
+## Tự kiểm tra
 
 Tự trả lời trước, rồi mở đáp án để đối chiếu.
 

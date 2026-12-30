@@ -4,21 +4,30 @@
 
 @source "../../../content/**/*";
 
-@custom-variant exercise (&[id^="bài-"]);
-
 @theme {
-  --font-sans: "Roboto", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  /* Tương đồng tinh thần pi.dev (Niphra Serif/Sans/Mono độc quyền) bằng Google Fonts hỗ trợ tiếng Việt qua @nuxt/fonts */
+  --font-display: "Newsreader", Georgia, ui-serif, serif;
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 :root {
-  --ui-radius: 0rem;
+  /* Giữ tương phản WCAG AA trên nền sáng (sky-700 ~5.93:1, zinc-600 ~7.73:1) */
+  --ui-primary: var(--color-sky-700);
+  --ui-text-dimmed: var(--color-zinc-600);
+  --pi-blue: #2f80b8;
+  --pi-coral: #d95d57;
+  --pi-butter: #e7c95e;
+  --pi-mint: #3aa181;
 }
 
-/* Góc vuông toàn site, kể cả rounded-* cứng trong theme Nuxt UI */
-[class*="rounded"] {
-  border-radius: 0 !important;
+.dark {
+  --ui-primary: var(--color-sky-400);
+  --ui-text-dimmed: var(--color-zinc-400);
+  --pi-blue: #5fa8d8;
+  --pi-coral: #eb847f;
+  --pi-butter: #edd479;
+  --pi-mint: #5ec2a2;
 }
 
 html {
@@ -30,18 +39,52 @@ body {
 }
 
 h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+h2 {
   font-family: var(--font-display);
-  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
-::selection {
-  background: color-mix(in oklab, var(--ui-primary) 30%, transparent);
-  color: var(--ui-text-highlighted);
+.font-editorial {
+  font-family: var(--font-display);
+}
+
+@layer base {
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ui-primary);
+    outline-offset: 2px;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--ui-primary);
+  color: var(--ui-bg);
+  font-weight: 600;
+}
+
+.skip-link:focus-visible {
+  left: 1rem;
+  top: 1rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

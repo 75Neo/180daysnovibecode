@@ -2,6 +2,7 @@
 title: "Thuật toán và môi trường phát triển"
 description: "Định nghĩa thuật toán, các pha phát triển và triển khai, yêu cầu chức năng và phi chức năng, môi trường học tập và môi trường vận hành."
 lastUpdate: 2026-09-19
+order: 4
 difficulty: de
 category: fundamentals
 estimatedMinutes: 45
@@ -137,7 +138,7 @@ Rồi mới viết mã và thiết kế môi trường triển khai. Phân biệ
 
 Thực hành tệp yêu cầu và môi trường tái tạo được giúp mọi thử nghiệm đáng tin. Mọi kết quả trong khóa học đều kiểm chứng lại được.
 
-## ✍️ Tự kiểm tra
+## Tự kiểm tra
 
 Tự trả lời trước, rồi mở đáp án để đối chiếu.
 

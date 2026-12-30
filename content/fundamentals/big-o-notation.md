@@ -2,6 +2,7 @@
 title: "Ký hiệu Big-O và các lớp tăng trưởng"
 description: "Nguồn gốc ký hiệu Bachmann, định nghĩa chặn trên, chặn khít và chặn lỏng, các quy tắc rút gọn và bốn lớp tăng trưởng nền tảng."
 lastUpdate: 2026-09-19
+order: 1
 difficulty: de
 category: fundamentals
 estimatedMinutes: 45
@@ -127,7 +128,7 @@ Mỗi khi dữ liệu có thể phình to, hãy nghĩ Big-O trước. Nó cũng 
 
 Hai người không cần cùng máy vẫn bàn được hiệu năng. Chỉ cần cùng nói Big-O.
 
-## ✍️ Tự kiểm tra
+## Tự kiểm tra
 
 Tự trả lời trước, rồi mở đáp án để đối chiếu.
 

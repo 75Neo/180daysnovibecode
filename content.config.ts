@@ -13,12 +13,14 @@ const categorySchema = v.union([
   v.literal("data-structure"),
   v.literal("algorithm"),
   v.literal("design-pattern"),
+  v.literal("canvas-game"),
 ]);
 
 const baseSchema = v.object({
   title: v.string(),
   description: v.string(),
   lastUpdate: v.date(),
+  order: v.optional(v.number()),
   day: v.optional(v.number()),
   difficulty: v.optional(difficultySchema),
   category: v.optional(categorySchema),

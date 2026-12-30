@@ -2,6 +2,7 @@
 title: "P, NP và độ khó bài toán"
 description: "Thuật toán đa thức, chứng chỉ, quan hệ P là tập con của NP, NP-complete, NP-hard và chiến lược ứng phó với bài toán khó."
 lastUpdate: 2026-09-19
+order: 7
 difficulty: de
 category: fundamentals
 estimatedMinutes: 40
@@ -111,7 +112,7 @@ Thử xem nó có phải biến thể của ba lô hay người bán hàng rong 
 
 Thói quen này rẻ mà cứu nhiều công sức. Phân loại một giờ đỡ hơn cài đặt một tháng vô vọng.
 
-## ✍️ Tự kiểm tra
+## Tự kiểm tra
 
 Tự trả lời trước, rồi mở đáp án để đối chiếu.
 
