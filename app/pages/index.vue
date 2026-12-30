@@ -65,7 +65,12 @@ const rules: Rule[] = [
 
 const gridRef = ref<HTMLElement | null>(null);
 const displayCount = ref(ticked.value.size);
-watch(() => ticked.value.size, (v) => { displayCount.value = v; });
+watch(
+  () => ticked.value.size,
+  (v) => {
+    displayCount.value = v;
+  },
+);
 
 onMounted(() => {
   if (gridRef.value) {
@@ -92,7 +97,9 @@ onMounted(() => {
       ]"
     >
       <template #title>
-        <span class="font-editorial block text-5xl font-normal leading-[1.06] tracking-tight md:text-6xl">
+        <span
+          class="font-editorial block text-5xl font-normal leading-[1.06] tracking-tight md:text-6xl"
+        >
           180 ngày
           <em class="text-primary italic">cai nghiện</em>
           vibe code.
@@ -101,8 +108,8 @@ onMounted(() => {
 
       <template #description>
         <p class="text-muted mt-2 max-w-[46ch] text-lg leading-relaxed">
-          180 ngày tự tay code thuật toán, cấu trúc dữ liệu và design patterns bằng C, C++, Java
-          và JS/TS. Không copy-paste, không để AI viết thay. Code chạy được thì mới sang ngày tiếp.
+          180 ngày tự tay code thuật toán, cấu trúc dữ liệu và design patterns bằng C, C++, Java và
+          JS/TS. Không copy-paste, không để AI viết thay. Code chạy được thì mới sang ngày tiếp.
         </p>
       </template>
 
@@ -130,7 +137,11 @@ onMounted(() => {
               :data-day="day"
               type="button"
               class="aspect-square w-full rounded-[2px] border border-default/60 transition-colors duration-150 hover:scale-110 active:scale-95"
-              :style="ticked.has(day) ? { background: cellColor(day), borderColor: 'transparent' } : undefined"
+              :style="
+                ticked.has(day)
+                  ? { background: cellColor(day), borderColor: 'transparent' }
+                  : undefined
+              "
               :aria-label="`Ngày ${day}`"
               :aria-pressed="ticked.has(day)"
               :title="`Ngày ${day}`"
@@ -176,11 +187,7 @@ onMounted(() => {
 
       <template #features>
         <div class="grid gap-6 sm:grid-cols-2">
-          <div
-            v-for="r in rules"
-            :key="r.title"
-            class="flex flex-col gap-3"
-          >
+          <div v-for="r in rules" :key="r.title" class="flex flex-col gap-3">
             <!-- Pixel art icon -->
             <div class="pixel-rule-icon">
               <pixel-icon-folder v-if="r.pixelIcon === 'folder'" />
@@ -215,14 +222,17 @@ onMounted(() => {
           :to="`/challenges?phase=${i}`"
           variant="outline"
         >
-          <template #leading>
-            <span
-              class="inline-flex size-7 items-center justify-center rounded-md font-mono text-xs font-bold text-zinc-950 dark:text-zinc-50"
-              :style="{ background: p.accent }"
-              aria-hidden="true"
-            >
-              {{ i + 1 }}
-            </span>
+          <template #header>
+            <div class="flex w-full items-start justify-between gap-3">
+              <span
+                class="inline-flex size-7 shrink-0 items-center justify-center rounded-md font-mono text-xs font-bold text-zinc-950 dark:text-zinc-50"
+                :style="{ background: p.accent }"
+                aria-hidden="true"
+              >
+                {{ i + 1 }}
+              </span>
+              <PixelPhaseArt :phase="i" />
+            </div>
           </template>
           <template #title>{{ p.title }}</template>
           <template #description>
@@ -237,12 +247,21 @@ onMounted(() => {
       <UPageCTA
         title="Đọc nền tảng trước khi code"
         description="11 bài ngắn về Big-O, đệ quy, P/NP và nguyên lý thiết kế."
+        orientation="horizontal"
         :links="[
           { label: 'Mở phần nền tảng', to: '/fundamentals', size: 'xl' },
-          { label: '180 ngày', to: '/challenges', color: 'neutral', variant: 'outline', size: 'xl' },
+          {
+            label: '180 ngày',
+            to: '/challenges',
+            color: 'neutral',
+            variant: 'outline',
+            size: 'xl',
+          },
         ]"
         variant="subtle"
-      />
+      >
+        <PixelStudyArt />
+      </UPageCTA>
     </UContainer>
   </div>
 </template>
