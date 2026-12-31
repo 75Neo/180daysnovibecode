@@ -64,8 +64,6 @@
 <style scoped>
 .pixel-study-art {
   display: block;
-  width: clamp(148px, 22vw, 220px);
-  height: auto;
   overflow: visible;
   image-rendering: pixelated;
   image-rendering: crisp-edges;

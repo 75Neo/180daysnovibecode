@@ -2,11 +2,9 @@
   <div class="px-coder" aria-hidden="true">
     <svg
       viewBox="0 0 24 22"
-      width="64"
-      height="59"
       xmlns="http://www.w3.org/2000/svg"
       shape-rendering="crispEdges"
-      class="px-svg"
+      class="px-svg h-auto w-48 sm:w-56 md:w-64 lg:w-72"
     >
       <!-- Silhouette nhân vật và tai nghe -->
       <path d="M8 3h2V2h7v1h2v2h1v5h-2V6h-1V5h-2V4h-5v2H8v3H6V6h2z" fill="#171b2b" />

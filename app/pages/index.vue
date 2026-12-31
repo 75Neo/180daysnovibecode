@@ -1,36 +1,10 @@
 <script setup lang="ts">
-import { animate, stagger } from "animejs";
-
 useSeoDefaults({
   title: "180 ngày cai nghiện vibe code",
   description:
     "180 ngày tự code thuật toán, cấu trúc dữ liệu và design patterns bằng C, C++, Java và JS/TS. Không copy-paste, không để AI viết thay.",
   path: "/",
 });
-
-const TOTAL_DAYS = 180;
-const colors = ["var(--pi-coral)", "var(--pi-blue)", "var(--pi-butter)", "var(--pi-mint)"];
-
-const ticked = ref<Set<number>>(new Set([1, 2, 3, 4, 5, 19, 20, 21, 37, 38]));
-
-function toggleDay(day: number) {
-  const next = new Set(ticked.value);
-  if (next.has(day)) next.delete(day);
-  else next.add(day);
-  ticked.value = next;
-  const btn = document.querySelector(`[data-day="${day}"]`) as HTMLElement | null;
-  if (btn) {
-    animate(btn, { scale: [1, 1.4, 0.9, 1], duration: 320, ease: "outBack" });
-  }
-}
-
-function resetGrid() {
-  ticked.value = new Set();
-}
-
-function cellColor(day: number) {
-  return colors[(day - 1) % colors.length];
-}
 
 type Rule = {
   title: string;
@@ -62,28 +36,6 @@ const rules: Rule[] = [
     pixelIcon: "botoff",
   },
 ];
-
-const gridRef = ref<HTMLElement | null>(null);
-const displayCount = ref(ticked.value.size);
-watch(
-  () => ticked.value.size,
-  (v) => {
-    displayCount.value = v;
-  },
-);
-
-onMounted(() => {
-  if (gridRef.value) {
-    const cells = gridRef.value.querySelectorAll("[data-day]");
-    animate(cells, {
-      opacity: [0, 1],
-      scale: [0.4, 1],
-      duration: 400,
-      delay: stagger(8, { grid: [18, 10], from: "first", axis: "x" }),
-      ease: "outQuart",
-    });
-  }
-});
 </script>
 
 <template>
@@ -113,63 +65,11 @@ onMounted(() => {
         </p>
       </template>
 
-      <!-- Card lưới 180 ô -->
-      <UCard variant="subtle">
-        <template #header>
-          <div class="flex items-center justify-between gap-2 text-sm">
-            <span class="font-medium text-highlighted">Bấm thử vào ô</span>
-            <span class="text-muted font-mono text-xs tabular-nums">
-              {{ displayCount }} / {{ TOTAL_DAYS }}
-            </span>
-          </div>
-        </template>
-
-        <div class="relative">
-          <div
-            ref="gridRef"
-            class="grid grid-cols-18 gap-1"
-            role="group"
-            aria-label="Lưới minh họa 180 ngày học"
-          >
-            <button
-              v-for="day in TOTAL_DAYS"
-              :key="day"
-              :data-day="day"
-              type="button"
-              class="aspect-square w-full rounded-[2px] border border-default/60 transition-colors duration-150 hover:scale-110 active:scale-95"
-              :style="
-                ticked.has(day)
-                  ? { background: cellColor(day), borderColor: 'transparent' }
-                  : undefined
-              "
-              :aria-label="`Ngày ${day}`"
-              :aria-pressed="ticked.has(day)"
-              :title="`Ngày ${day}`"
-              @click="toggleDay(day)"
-            />
-          </div>
-          <PixelConfetti :trigger="ticked.size === TOTAL_DAYS" />
-        </div>
-
-        <!-- Pixel coder góc dưới phải card -->
-        <div class="mt-2 flex justify-end">
+      <template #default>
+        <div class="flex w-full items-center justify-center md:justify-end">
           <PixelCoder />
         </div>
-
-        <template #footer>
-          <div class="flex items-center justify-between text-xs text-muted">
-            <span>Nháp vui thôi, tiến độ thật giữ ở repo của bạn.</span>
-            <button
-              v-if="ticked.size"
-              type="button"
-              class="text-primary font-medium underline underline-offset-4"
-              @click="resetGrid"
-            >
-              Xóa
-            </button>
-          </div>
-        </template>
-      </UCard>
+      </template>
     </UPageHero>
 
     <!-- ===== 4 QUY ƯỚC — dùng pixel art icons thay lucide ===== -->
@@ -189,7 +89,7 @@ onMounted(() => {
         <div class="grid gap-6 sm:grid-cols-2">
           <div v-for="r in rules" :key="r.title" class="flex flex-col gap-3">
             <!-- Pixel art icon -->
-            <div class="pixel-rule-icon">
+            <div class="leading-none [image-rendering:pixelated]">
               <pixel-icon-folder v-if="r.pixelIcon === 'folder'" />
               <pixel-icon-keyboard v-else-if="r.pixelIcon === 'keyboard'" />
               <pixel-icon-notebook v-else-if="r.pixelIcon === 'notebook'" />
@@ -215,70 +115,67 @@ onMounted(() => {
 
     <!-- ===== NĂM CHẶNG ===== -->
     <UPageSection title="Năm chặng">
-      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-        <UPageCard
-          v-for="(p, i) in phases"
-          :key="p.title"
-          :to="`/challenges?phase=${i}`"
-          variant="outline"
-        >
-          <template #header>
-            <div class="flex w-full items-start justify-between gap-3">
+      <div class="relative mx-auto max-w-6xl">
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute bottom-8 left-4 top-8 border-l-2 border-dashed border-default lg:hidden"
+        />
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute left-[10%] right-[10%] top-4 hidden border-t-2 border-dashed border-default lg:block"
+        />
+        <ol class="relative grid gap-6 lg:grid-cols-5 lg:gap-2">
+          <li v-for="(p, i) in phases" :key="p.title">
+            <NuxtLink
+              :to="`/challenges?phase=${i}`"
+              class="group flex items-center gap-4 rounded-sm py-2 outline-offset-4 motion-safe:transition-transform motion-safe:duration-150 motion-safe:active:translate-y-px lg:flex-col lg:gap-2 lg:py-0 lg:text-center"
+            >
               <span
-                class="inline-flex size-7 shrink-0 items-center justify-center rounded-md font-mono text-xs font-bold text-zinc-950 dark:text-zinc-50"
+                class="relative z-10 inline-flex size-8 shrink-0 items-center justify-center border-2 border-default font-mono text-xs font-bold text-zinc-950"
                 :style="{ background: p.accent }"
                 aria-hidden="true"
               >
-                {{ i + 1 }}
+                {{ String(i + 1).padStart(2, "0") }}
               </span>
-              <PixelPhaseArt :phase="i" />
-            </div>
-          </template>
-          <template #title>{{ p.title }}</template>
-          <template #description>
-            <span class="font-mono text-xs tabular-nums">Ngày {{ p.from }}&ndash;{{ p.to }}</span>
-          </template>
-        </UPageCard>
+              <PixelPhaseArt
+                :phase="i"
+                class="size-20 shrink-0 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:-translate-y-1"
+              />
+              <div class="min-w-0 flex-1 lg:flex-none">
+                <h3
+                  class="font-editorial text-base font-semibold leading-snug text-highlighted transition-colors group-hover:text-primary"
+                >
+                  {{ p.title }}
+                </h3>
+                <p class="mt-1 font-mono text-xs tabular-nums text-muted">
+                  Ngày {{ p.from }}&ndash;{{ p.to }}
+                </p>
+              </div>
+            </NuxtLink>
+          </li>
+        </ol>
       </div>
     </UPageSection>
 
     <!-- ===== CTA ===== -->
-    <UContainer class="pb-16">
-      <UPageCTA
-        title="Đọc nền tảng trước khi code"
-        description="11 bài ngắn về Big-O, đệ quy, P/NP và nguyên lý thiết kế."
-        orientation="horizontal"
-        :links="[
-          { label: 'Mở phần nền tảng', to: '/fundamentals', size: 'xl' },
-          {
-            label: '180 ngày',
-            to: '/challenges',
-            color: 'neutral',
-            variant: 'outline',
-            size: 'xl',
-          },
-        ]"
-        variant="subtle"
-      >
-        <PixelStudyArt />
-      </UPageCTA>
+    <UContainer class="py-12 sm:py-16">
+      <section class="grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_18rem] md:gap-12">
+        <div class="max-w-xl">
+          <h2 class="font-editorial text-3xl font-bold tracking-tight text-highlighted sm:text-4xl">
+            Đọc nền tảng trước khi code
+          </h2>
+          <p class="mt-3 text-base leading-relaxed text-muted sm:text-lg">
+            11 bài ngắn về Big-O, đệ quy, P/NP và nguyên lý thiết kế.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <UButton to="/fundamentals" size="xl">Mở phần nền tảng</UButton>
+            <UButton to="/challenges" color="neutral" variant="outline" size="xl">
+              180 ngày
+            </UButton>
+          </div>
+        </div>
+        <PixelStudyArt class="mx-auto h-auto w-56 sm:w-64 lg:w-72" />
+      </section>
     </UContainer>
   </div>
 </template>
-
-<style scoped>
-[data-day] {
-  opacity: 0;
-}
-
-.pixel-rule-icon {
-  image-rendering: pixelated;
-  line-height: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  [data-day] {
-    opacity: 1 !important;
-  }
-}
-</style>
