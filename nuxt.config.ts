@@ -2,7 +2,7 @@ export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
   devtools: { enabled: true },
   css: ["~/assets/css/main.css"],
-  modules: ["@nuxt/ui", "@nuxt/content", "@nuxtjs/sitemap", "@nuxtjs/robots", "@nuxt/eslint"],
+  modules: ["@nuxt/ui", "@nuxt/content", "@nuxt/eslint"],
 
   nitro: {
     prerender: {
@@ -17,18 +17,11 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     public: {
-      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || "https://180-days-challenge.vercel.app",
+      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || "https://75neo.github.io/180daysnovibecode",
     },
   },
-  site: {
-    url: process.env.NUXT_PUBLIC_SITE_URL || "https://180-days-challenge.vercel.app",
-    name: "180 Days Challenge",
-    description:
-      "180 ngày cai nghiện vibe code: tự tay viết thuật toán, design pattern bằng C, C++, Java rồi đổi gió sang Canvas 2D và Flappy Bird.",
-    defaultLocale: "vi",
-    trailingSlash: false,
-  },
   app: {
+    baseURL: "/180daysnovibecode/",
     head: {
       viewport: "width=device-width, initial-scale=1",
       charset: "utf-8",

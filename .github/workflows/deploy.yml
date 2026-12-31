@@ -22,6 +22,8 @@ jobs:
       - uses: jdx/mise-action@v2.4.4
       - run: pnpm install --frozen-lockfile
       - run: pnpm generate
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
       - uses: actions/configure-pages@v5.0.0
       - uses: actions/upload-pages-artifact@v3.0.1
         with:
