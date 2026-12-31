@@ -72,6 +72,10 @@ const rules: Rule[] = [
       </template>
     </UPageHero>
 
+    <UPageSection>
+      <img src="/traicainghien.jpg" />
+    </UPageSection>
+
     <!-- ===== 4 QUY ƯỚC — dùng pixel art icons thay lucide ===== -->
     <UPageSection
       orientation="horizontal"
